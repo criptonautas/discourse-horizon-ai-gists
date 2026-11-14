@@ -39,6 +39,21 @@
   }
 }
 
+// Same in the docs table, where the outlet sits in core's .link-top-line between the
+// title and its badges: the badge (new replies / unread) went under the gist. The gist's
+// order 2 sends it to its own row; every badge stays on the title's line. The title
+// leaves the badge room, or flex-wrap moves the badge down whenever the title wraps.
+.topic-list.doc-simple-mode .link-top-line:has(.horizon-ai-gist) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.25em;
+
+  &:has(.badge-notification) > .raw-topic-link {
+    max-width: calc(100% - 3.5rem);
+  }
+}
+
 .horizon-ai-gist {
   flex: 0 0 100%;
   order: 2;
